@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "title": "i wrote about something nobody talks about and people actually read it",
+    "category": "writing",
+    "date": "march 2025",
+    "readTime": "3 min",
+    "excerpt": "started as a joke. ended up being one of my most read pieces. funny how that works.",
+    "body": "i don't remember exactly when i decided to write it. i just remember sitting there thinking nobody is going to talk about this so i might as well. wrote the whole thing in one sitting. didn't edit it that much. published it and kind of forgot about it. then people started sending it to other people. strangers were reading something i wrote in like an hour. that still feels strange to me in a good way. i think the lesson is just write the thing you think is too weird or too small. it probably isn't."
+  },
+  {
+    "id": 2,
+    "title": "what i actually do when i say i'm building something on the internet",
+    "category": "work",
+    "date": "february 2025",
+    "readTime": "4 min",
+    "excerpt": "people ask me this a lot and i never know how to answer it without sounding like i'm selling something.",
+    "body": "the honest answer is i automate things. i look at a process that someone is doing manually and i try to find a way to make it happen on its own. sometimes it's sending an email. sometimes it's moving data from one place to another. sometimes it's a whole system that runs while the person is asleep. it sounds more complicated than it is. the part i actually enjoy is the moment when something clicks and the workflow just runs. it's a small thing but it feels good every time. i do this through ai center and i'm still figuring out what it grows into."
+  },
+  {
+    "id": 3,
+    "title": "on waking up at 4am for years and what that does to you",
+    "category": "life",
+    "date": "january 2025",
+    "readTime": "3 min",
+    "excerpt": "i went to a boarding school that thought 4am was a normal time for children to be awake. i'm still not over it.",
+    "body": "jss1. first week. someone is hitting a bell at what i can only describe as an ungodly hour. i didn't know then that this would become my body's permanent setting. years later i still wake up around 4 or 5 without an alarm. fajr helps with that obviously but the boarding school started it. there's something about those early morning hours though. quiet in a way nothing else is. i do some of my clearest thinking then. i'm not saying the school was right. i'm just saying i've made peace with it."
+  }
+]

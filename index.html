@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>abdullah ishaq</title>
+<meta name="description" content="me, myself and i">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root {
+  --white: #fafaf8;
+  --cream: #f5f0e8;
+  --terra: #c4622d;
+  --terra-light: #e8855a;
+  --gold: #d4a843;
+  --sage: #5a7a5e;
+  --ink: #1a1208;
+  --ink-mid: #3d2f1a;
+  --muted: #9a8f82;
+  --border: #e8e2d8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--white);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+#cur {
+  width: 10px; height: 10px;
+  background: var(--terra);
+  border-radius: 50%;
+  position: fixed; pointer-events: none;
+  z-index: 9999; transform: translate(-50%,-50%);
+  transition: transform 0.06s; mix-blend-mode: multiply;
+}
+#cur-ring {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--terra); border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%); transition: all 0.14s ease; opacity: 0.35;
+}
+
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 3rem;
+  background: rgba(250,250,248,0.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.1rem; color: var(--ink); text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+.nav-links a {
+  font-size: 0.72rem; font-weight: 600; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.12em; text-transform: lowercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terra); }
+
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px; z-index: 200;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--ink); border-radius: 2px; transition: all 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none; position: fixed; inset: 0;
+  background: var(--white); z-index: 150;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 3rem; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.mobile-menu.open { opacity: 1; pointer-events: all; }
+.mobile-menu a {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 2.5rem; color: var(--ink); text-decoration: none; transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--terra); }
+
+/* ---- HERO ---- */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-img-col {
+  position: relative; overflow: hidden;
+}
+.hero-img-col img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+}
+.hero-img-col::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 50%, var(--white) 100%);
+}
+
+.hero-text-col {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 9rem 4rem 4rem 3rem;
+}
+
+.hero-overline {
+  font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: lowercase;
+  color: var(--terra); margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-overline::before { content: ''; width: 28px; height: 1px; background: var(--terra); }
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 900; line-height: 0.95;
+  color: var(--ink); letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.hero-name em { font-style: italic; color: var(--terra); display: block; }
+
+.hero-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1.3rem;
+  color: var(--muted); margin-bottom: 3rem;
+  line-height: 1.5;
+}
+
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: lowercase;
+  padding: 0.88rem 2rem; border-radius: 2px;
+  text-decoration: none; transition: all 0.2s;
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; border: none;
+}
+.btn-fill { background: var(--terra); color: white; }
+.btn-fill:hover { background: var(--terra-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(196,98,45,0.3); }
+.btn-stroke { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn-stroke:hover { border-color: var(--terra); color: var(--terra); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute; bottom: 3rem; right: 3rem; z-index: 2;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: lowercase; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-scroll::after {
+  content: ''; width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollpulse 1.8s ease-in-out infinite;
+}
+@keyframes scrollpulse {
+  0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+
+/* ---- ABOUT ---- */
+.about { padding: 8rem 3rem; }
+
+.about-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; margin-bottom: 6rem; align-items: start;
+}
+
+.about-img-wrap { position: relative; }
+.about-img-main {
+  width: 100%; aspect-ratio: 3/4;
+  object-fit: cover; object-position: top;
+  display: block; border-radius: 2px;
+}
+.about-img-badge {
+  position: absolute; bottom: -1.5rem; right: -1.5rem;
+  background: var(--terra); color: white;
+  padding: 1.2rem 1.4rem;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: lowercase;
+  line-height: 1.6; max-width: 180px; border-radius: 2px;
+}
+
+.eyebrow {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: lowercase; color: var(--terra);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--terra); }
+
+.about-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem; font-weight: 700;
+  line-height: 1.15; color: var(--ink); margin-bottom: 1.8rem;
+}
+.about-headline em { font-style: italic; color: var(--terra); }
+
+.about-body {
+  font-size: 0.9rem; color: var(--muted);
+  line-height: 1.95; margin-bottom: 1.2rem;
+}
+
+/* FACTS GRID */
+.facts-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1.5px solid var(--ink);
+}
+
+.fact-item {
+  padding: 1.8rem 1.5rem;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.fact-item:hover { background: var(--cream); }
+.fact-item:nth-child(3n) { border-right: none; }
+
+.fact-n {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.56rem; color: var(--terra);
+  letter-spacing: 0.1em; margin-bottom: 0.5rem; display: block;
+}
+.fact-t { font-size: 0.84rem; color: var(--ink-mid); line-height: 1.72; }
+
+/* ---- TERRA BREAK ---- */
+.terra-break {
+  background: var(--terra); padding: 6rem 3rem;
+  position: relative; overflow: hidden;
+}
+.terra-break::before {
+  content: ''; position: absolute;
+  width: 500px; height: 500px; border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  top: -150px; right: -100px; pointer-events: none;
+}
+.terra-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center; position: relative; z-index: 2;
+}
+.terra-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.6rem; font-style: italic;
+  color: white; line-height: 1.25; font-weight: 400;
+}
+.terra-quote cite {
+  display: block; font-style: normal;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: lowercase;
+  color: rgba(255,255,255,0.55); margin-top: 1.5rem;
+}
+.terra-img {
+  width: 100%; aspect-ratio: 4/3;
+  object-fit: cover; border-radius: 2px; opacity: 0.85; display: block;
+}
+
+/* ---- CURRENTLY ---- */
+.currently { padding: 8rem 3rem; background: var(--cream); }
+
+.currently-head {
+  display: flex; justify-content: space-between;
+  align-items: flex-end; margin-bottom: 4rem;
+  border-bottom: 1px solid var(--border); padding-bottom: 2rem;
+}
+.currently-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; font-weight: 900; color: var(--ink); line-height: 1;
+}
+.currently-note {
+  font-size: 0.78rem; color: var(--muted);
+  max-width: 200px; text-align: right; line-height: 1.6;
+}
+
+.currently-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem; }
+
+.cur-key {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em;
+  text-transform: lowercase; color: var(--terra); margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.cur-key::before { content: ''; width: 14px; height: 1px; background: var(--terra); }
+.cur-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem; font-style: italic;
+  color: var(--ink); line-height: 1.6;
+}
+
+/* ---- VIDEO ---- */
+.video-break {
+  position: relative; height: 520px; overflow: hidden;
+}
+.video-el {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; object-fit: cover; opacity: 0.55;
+}
+.video-fallback {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #c4622d 0%, #d4a843 60%, #5a7a5e 100%);
+  display: none;
+}
+.video-scrim {
+  position: absolute; inset: 0;
+  background: rgba(26,18,8,0.4);
+}
+.video-text {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 4rem 3rem;
+}
+.video-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900; color: white; line-height: 1.05; max-width: 700px;
+}
+.video-big em { font-style: italic; color: var(--gold); }
+
+/* ---- WORKS ---- */
+.works { padding: 8rem 3rem; }
+
+.works-head { margin-bottom: 4rem; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 900; line-height: 0.95; color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--terra); }
+
+.works-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.5px; background: var(--border);
+  border: 1.5px solid var(--border);
+}
+
+.work-card {
+  background: var(--white); text-decoration: none; color: inherit;
+  display: flex; flex-direction: column;
+  overflow: hidden; transition: background 0.2s; position: relative;
+}
+.work-card:hover { background: var(--cream); }
+
+.work-img-wrap { overflow: hidden; aspect-ratio: 16/9; }
+.work-card.tall .work-img-wrap { aspect-ratio: 4/5; }
+.work-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.4s ease, filter 0.3s;
+  filter: brightness(0.88);
+}
+.work-card:hover .work-img { transform: scale(1.04); filter: brightness(1); }
+
+.work-body { padding: 1.8rem; flex: 1; display: flex; flex-direction: column; gap: 0.5rem; }
+.work-tag {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: lowercase; color: var(--terra);
+}
+.work-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--ink); font-weight: 700; line-height: 1.2;
+}
+.work-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.75; flex: 1; }
+.work-link {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em;
+  color: var(--terra); margin-top: 0.5rem; text-transform: lowercase;
+}
+.work-link svg { width: 12px; height: 12px; stroke: var(--terra); transition: transform 0.2s; }
+.work-card:hover .work-link svg { transform: translate(3px,-3px); }
+
+/* ---- WRITING ---- */
+.writing { padding: 8rem 3rem; background: var(--ink); }
+
+.writing-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  margin-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 2rem;
+}
+.writing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 900; color: white; line-height: 1;
+}
+.writing-title em { font-style: italic; color: var(--terra-light); }
+.writing-note { font-size: 0.76rem; color: rgba(255,255,255,0.35); max-width: 180px; text-align: right; line-height: 1.6; }
+
+.writing-grid {
+  display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 1.5px; background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.08);
+}
+
+.post-card {
+  background: var(--ink); cursor: pointer;
+  transition: background 0.2s; overflow: hidden;
+}
+.post-card:hover { background: #2a1f0e; }
+
+.post-img {
+  width: 100%; display: block; aspect-ratio: 16/9;
+  object-fit: cover; filter: brightness(0.65);
+  transition: filter 0.3s, transform 0.4s;
+}
+.post-card.featured .post-img { aspect-ratio: 16/8; }
+.post-card:hover .post-img { filter: brightness(0.82); transform: scale(1.02); }
+
+.post-body { padding: 1.6rem; }
+.post-cat {
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em;
+  color: var(--terra-light); text-transform: lowercase; margin-bottom: 0.6rem;
+}
+.post-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem; color: white; line-height: 1.4;
+  margin-bottom: 0.6rem; font-weight: 400;
+}
+.post-card.featured .post-title { font-size: 1.28rem; }
+.post-excerpt { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.75; margin-bottom: 1rem; }
+.post-meta {
+  font-family: 'DM Mono', monospace; font-size: 0.58rem;
+  color: rgba(255,255,255,0.22); letter-spacing: 0.08em;
+}
+
+/* ---- LINKS ---- */
+.internet { padding: 8rem 3rem; }
+.internet-head { margin-bottom: 4rem; }
+
+.links-list { border-top: 2px solid var(--ink); }
+
+.link-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.6rem 0; border-bottom: 1px solid var(--border);
+  text-decoration: none; color: inherit;
+  transition: padding 0.2s; position: relative; overflow: hidden;
+}
+.link-row::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 0; background: var(--cream); transition: width 0.25s ease; z-index: 0;
+}
+.link-row:hover::before { width: 100%; }
+.link-row:hover { padding-left: 1rem; }
+
+.link-left {
+  display: flex; align-items: center; gap: 2rem;
+  position: relative; z-index: 1;
+}
+.link-num {
+  font-family: 'DM Mono', monospace; font-size: 0.58rem;
+  color: var(--terra); letter-spacing: 0.1em; width: 22px;
+}
+.link-type {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: lowercase; color: var(--muted); width: 90px;
+}
+.link-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700; color: var(--ink); transition: color 0.2s;
+}
+.link-row:hover .link-name { color: var(--terra); }
+
+.link-right { display: flex; align-items: center; gap: 12px; position: relative; z-index: 1; }
+.link-arrow {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.link-row:hover .link-arrow { background: var(--terra); border-color: var(--terra); }
+.link-arrow svg { width: 12px; height: 12px; stroke: var(--ink); transition: stroke 0.2s, transform 0.2s; }
+.link-row:hover .link-arrow svg { stroke: white; transform: translate(1px,-1px); }
+
+/* ---- CONTACT ---- */
+.contact {
+  padding: 8rem 3rem; background: var(--cream);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.contact-img-wrap { position: relative; }
+.contact-img {
+  width: 100%; aspect-ratio: 3/4; object-fit: cover;
+  object-position: top; display: block; border-radius: 2px;
+}
+.contact-badge {
+  position: absolute; top: 2rem; left: -1.5rem;
+  background: var(--gold); color: var(--ink);
+  font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: lowercase; padding: 0.6rem 0.9rem; border-radius: 2px;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+
+.contact-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 900; line-height: 1.1; color: var(--ink); margin-bottom: 1.5rem;
+}
+.contact-big em { font-style: italic; color: var(--terra); }
+.contact-body {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 0.9rem; color: var(--muted); line-height: 1.85; margin-bottom: 2.5rem;
+}
+.contact-link {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--ink); text-decoration: none;
+  padding: 1rem 1.8rem; border: 1.5px solid var(--ink); border-radius: 2px;
+  transition: all 0.2s; text-transform: lowercase;
+}
+.contact-link:hover { background: var(--terra); border-color: var(--terra); color: white; transform: translateY(-2px); }
+.contact-link svg { width: 14px; height: 14px; stroke: currentColor; flex-shrink: 0; }
+
+/* ---- FOOTER ---- */
+footer {
+  padding: 2rem 3rem; border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--white);
+}
+.footer-l {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 0.82rem; color: var(--muted);
+}
+.footer-l span { color: var(--terra); }
+.footer-r {
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: lowercase; color: var(--muted);
+}
+
+/* ---- MODAL ---- */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(26,18,8,0.75);
+  backdrop-filter: blur(8px); z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); max-width: 640px; width: 100%;
+  max-height: 88vh; overflow-y: auto; padding: 3rem;
+  position: relative; transform: translateY(16px); transition: transform 0.3s; border-radius: 2px;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  width: 34px; height: 34px; background: var(--cream);
+  border: 1px solid var(--border); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; border-radius: 2px;
+}
+.modal-close:hover { background: var(--terra); }
+.modal-close:hover svg { stroke: white; }
+.modal-close svg { width: 14px; height: 14px; stroke: var(--ink); }
+.modal-cat { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: lowercase; color: var(--terra); margin-bottom: 0.8rem; }
+.modal-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); line-height: 1.2; margin-bottom: 0.8rem; }
+.modal-meta { font-family: 'DM Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+.modal-body p { font-family: 'Playfair Display', serif; font-size: 0.95rem; line-height: 2; color: var(--ink-mid); margin-bottom: 1.2rem; }
+
+/* ---- SCROLL TOP ---- */
+.scroll-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 42px; height: 42px; background: var(--terra); border: none;
+  border-radius: 2px; cursor: pointer; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 16px rgba(196,98,45,0.35);
+  transition: all 0.2s; opacity: 0; pointer-events: none;
+}
+.scroll-top.show { opacity: 1; pointer-events: all; }
+.scroll-top:hover { transform: translateY(-3px); }
+.scroll-top svg { width: 16px; height: 16px; stroke: white; }
+
+.fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 900px) {
+  body { cursor: auto; }
+  #cur, #cur-ring { display: none; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .mobile-menu { display: flex; }
+
+  .hero { grid-template-columns: 1fr; min-height: 100vh; }
+  .hero-img-col { height: 55vw; max-height: 400px; }
+  .hero-img-col::after { background: linear-gradient(to top, var(--white) 30%, transparent 80%); }
+  .hero-text-col { padding: 3rem 1.5rem 5rem; }
+  .hero-name { font-size: clamp(3rem, 13vw, 5rem); }
+  .hero-scroll { display: none; }
+
+  .about { padding: 5rem 1.5rem; }
+  .about-top { grid-template-columns: 1fr; gap: 3rem; }
+  .about-img-badge { position: static; margin-top: 1rem; max-width: 100%; }
+  .facts-grid { grid-template-columns: 1fr 1fr; }
+  .fact-item:nth-child(3n) { border-right: 1px solid var(--border); }
+  .fact-item:nth-child(2n) { border-right: none; }
+
+  .terra-break { padding: 4rem 1.5rem; }
+  .terra-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .terra-quote { font-size: 2rem; }
+
+  .currently { padding: 5rem 1.5rem; }
+  .currently-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .currently-note { text-align: left; }
+  .currently-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+  .video-break { height: 360px; }
+  .video-big { font-size: clamp(1.8rem, 6vw, 3rem); }
+  .video-text { padding: 2.5rem 1.5rem; }
+
+  .works { padding: 5rem 1.5rem; }
+  .works-grid { grid-template-columns: 1fr; }
+
+  .writing { padding: 5rem 1.5rem; }
+  .writing-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .writing-note { text-align: left; }
+  .writing-grid { grid-template-columns: 1fr; }
+
+  .internet { padding: 5rem 1.5rem; }
+  .link-name { font-size: 1.2rem; }
+  .link-type { width: 70px; }
+
+  .contact { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+  .contact-badge { display: none; }
+  .contact-big { font-size: clamp(2rem, 7vw, 3rem); }
+
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  .modal { padding: 2rem 1.5rem; }
+}
+
+@media (max-width: 480px) {
+  .facts-grid { grid-template-columns: 1fr; }
+  .fact-item { border-right: none !important; }
+  .currently-grid { grid-template-columns: 1fr; }
+  .hero-name { font-size: 3rem; }
+  .contact-link { font-size: 0.7rem; word-break: break-all; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobileMenu()">about</a>
+  <a href="#currently" onclick="closeMobileMenu()">currently</a>
+  <a href="#works" onclick="closeMobileMenu()">works</a>
+  <a href="#writing" onclick="closeMobileMenu()">writing</a>
+  <a href="#contact" onclick="closeMobileMenu()">say something</a>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">abdullah ishaq</a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#currently">currently</a></li>
+    <li><a href="#works">works</a></li>
+    <li><a href="#writing">writing</a></li>
+    <li><a href="#contact">say something</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-img-col">
+    <img src="ab-hero.jpg" alt="abdullah ishaq">
+  </div>
+  <div class="hero-text-col">
+    <div class="hero-overline">oau · law · automation · writing</div>
+    <h1 class="hero-name">abdullah<em>ishaq.</em></h1>
+    <p class="hero-sub">me, myself and i</p>
+    <div class="hero-btns">
+      <a href="#works" class="btn btn-fill">things i made</a>
+      <a href="#writing" class="btn btn-stroke">read something</a>
+    </div>
+  </div>
+  <div class="hero-scroll">scroll</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-top fade-in">
+    <div class="about-img-wrap">
+      <img src="ab-formal.png" alt="" class="about-img-main">
+      <div class="about-img-badge">law student. automation guy. occasional writer.</div>
+    </div>
+    <div>
+      <div class="eyebrow">about</div>
+      <h2 class="about-headline">just a guy <em>figuring it out</em> on the internet.</h2>
+      <p class="about-body">i study law at OAU and build automation stuff on the side through ai center. i write when something is worth saying. i travel when i get the chance and i want to see more of the world than i have. nothing about me is particularly extraordinary — i just pay attention to things.</p>
+      <p class="about-body">i grew up going to a muslim boarding school which is where i learned to wake up at 4am and somehow never unlearned it. fajr helps with that now.</p>
+    </div>
+  </div>
+  <div class="facts-grid fade-in">
+    <div class="fact-item"><span class="fact-n">01</span><span class="fact-t">i started waking up at 4am since jss1 because i went to a boarding school. my body still does it on its own.</span></div>
+    <div class="fact-item"><span class="fact-n">02</span><span class="fact-t">i make my bed sometimes. depends on how the morning starts.</span></div>
+    <div class="fact-item"><span class="fact-n">03</span><span class="fact-t">there is almost always a nasheed or quran playing in the background when i am working.</span></div>
+    <div class="fact-item"><span class="fact-n">04</span><span class="fact-t">i have eaten bread and egg so many times it might as well be my whole personality at this point.</span></div>
+    <div class="fact-item"><span class="fact-n">05</span><span class="fact-t">i genuinely feel something when i close the fridge before the light goes off. it counts as a win.</span></div>
+    <div class="fact-item"><span class="fact-n">06</span><span class="fact-t">my substack tab and youtube are always open. this has been true for longer than i can remember.</span></div>
+    <div class="fact-item"><span class="fact-n">07</span><span class="fact-t">i want to travel the world. i think about it more than i probably should for someone who hasn't done much of it yet.</span></div>
+    <div class="fact-item"><span class="fact-n">08</span><span class="fact-t">i don't watch football and i'm not explaining myself.</span></div>
+    <div class="fact-item"><span class="fact-n">09</span><span class="fact-t">i love the sound of rain, streetlights on wet roads, late night walks and silence. separately and sometimes together.</span></div>
+    <div class="fact-item"><span class="fact-n">10</span><span class="fact-t">i love smelling nice. afnan perfumes specifically. this is non-negotiable.</span></div>
+    <div class="fact-item"><span class="fact-n">11</span><span class="fact-t">there's this one girl. anyway.</span></div>
+    <div class="fact-item"><span class="fact-n">12</span><span class="fact-t">i love grapes and cold zobo and boiled egg. i am a simple person with very specific tastes.</span></div>
+  </div>
+</section>
+
+<div class="terra-break">
+  <div class="terra-inner">
+    <blockquote class="terra-quote">
+      "i love the idea of parallel universes where i made different choices."
+      <cite>from my notes app, probably around 1am</cite>
+    </blockquote>
+    <img src="ab-ocean.jpg" alt="" class="terra-img">
+  </div>
+</div>
+
+<section class="currently" id="currently">
+  <div class="currently-head fade-in">
+    <h2 class="currently-title">currently</h2>
+    <p class="currently-note">updated when things actually change. not on a schedule.</p>
+  </div>
+  <div class="currently-grid">
+    <div><div class="cur-key">building</div><div class="cur-val" id="cur-building">...</div></div>
+    <div><div class="cur-key">reading</div><div class="cur-val" id="cur-reading">...</div></div>
+    <div><div class="cur-key">thinking about</div><div class="cur-val" id="cur-thinking">...</div></div>
+    <div><div class="cur-key">listening to</div><div class="cur-val" id="cur-listening">...</div></div>
+  </div>
+</section>
+
+<div class="video-break">
+  <video class="video-el" id="videoBg" autoplay muted loop playsinline>
+    <source src="bg-video.mp4" type="video/mp4">
+  </video>
+  <div class="video-fallback" id="videoFallback"></div>
+  <div class="video-scrim"></div>
+  <div class="video-text">
+    <p class="video-big">i want to go <em>everywhere.</em><br>i'll get there.</p>
+  </div>
+</div>
+
+<section class="works" id="works">
+  <div class="works-head fade-in">
+    <div class="eyebrow">things i made</div>
+    <h2 class="section-title">the <em>work.</em></h2>
+  </div>
+  <div class="works-grid fade-in">
+    <a href="https://abdullahishaq.me" target="_blank" rel="noopener" class="work-card tall">
+      <div class="work-img-wrap"><img src="ab-bookshelf.jpg" alt="" class="work-img"></div>
+      <div class="work-body">
+        <div class="work-tag">portfolio</div>
+        <div class="work-name">abdullahishaq.me</div>
+        <div class="work-desc">my main portfolio. the professional stuff lives there — case studies, client work, frameworks.</div>
+        <div class="work-link">visit <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
+      </div>
+    </a>
+    <a href="https://www.substack.com/@abdullahishaq" target="_blank" rel="noopener" class="work-card">
+      <div class="work-img-wrap"><img src="ab-lamp.jpg" alt="" class="work-img"></div>
+      <div class="work-body">
+        <div class="work-tag">newsletter</div>
+        <div class="work-name">substack</div>
+        <div class="work-desc">where i write the things i actually want to say. no format. no agenda.</div>
+        <div class="work-link">read <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
+      </div>
+    </a>
+    <a href="https://medium.com/@abdullahishaq_35187" target="_blank" rel="noopener" class="work-card">
+      <div class="work-img-wrap"><img src="ab-ocean.jpg" alt="" class="work-img"></div>
+      <div class="work-body">
+        <div class="work-tag">essays</div>
+        <div class="work-name">medium</div>
+        <div class="work-desc">longer pieces. the ones that need more room than a substack post allows.</div>
+        <div class="work-link">read <svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="writing" id="writing">
+  <div class="writing-head fade-in">
+    <h2 class="writing-title">the <em>writing.</em></h2>
+    <p class="writing-note">add posts to blogs.json — they appear here automatically.</p>
+  </div>
+  <div class="writing-grid" id="writingGrid">
+    <div style="color:rgba(255,255,255,0.3);font-size:0.75rem;padding:2rem;grid-column:1/-1;">loading...</div>
+  </div>
+</section>
+
+<section class="internet" id="internet">
+  <div class="internet-head fade-in">
+    <div class="eyebrow">find me</div>
+    <h2 class="section-title">on the <em>internet.</em></h2>
+  </div>
+  <div class="links-list fade-in">
+    <a href="https://abdullahishaq.me" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">01</span><span class="link-type">portfolio</span><span class="link-name">abdullahishaq.me</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://www.substack.com/@abdullahishaq" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">02</span><span class="link-type">newsletter</span><span class="link-name">substack</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://medium.com/@abdullahishaq_35187" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">03</span><span class="link-type">essays</span><span class="link-name">medium</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://github.com/unusualhabibi" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">04</span><span class="link-type">code</span><span class="link-name">github</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://x.com/IshaqAbdul40404" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">05</span><span class="link-type">thoughts</span><span class="link-name">x / twitter</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://www.instagram.com/guisghan?igsh=MTZnc3Z1am4zZ3Y0eQ==" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">06</span><span class="link-type">pictures</span><span class="link-name">instagram</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://pin.it/5vgpLgVeb" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">07</span><span class="link-type">inspiration</span><span class="link-name">pinterest</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+    <a href="https://reddit.com/user/pasley_xyz" target="_blank" rel="noopener" class="link-row">
+      <div class="link-left"><span class="link-num">08</span><span class="link-type">lurking</span><span class="link-name">reddit</span></div>
+      <div class="link-right"><div class="link-arrow"><svg viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M2 10L10 2M4 2h6v6"/></svg></div></div>
+    </a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-img-wrap fade-in">
+    <img src="ab-hero.jpg" alt="" class="contact-img">
+    <div class="contact-badge">say something</div>
+  </div>
+  <div class="fade-in">
+    <div class="eyebrow">say something</div>
+    <h2 class="contact-big">i read <em>everything.</em></h2>
+    <p class="contact-body">if you want to talk about something interesting, work on something together, or just say hi — send a message. no pitch needed. no formalities. i genuinely read all of it.</p>
+    <a href="mailto:ayoishaq@gmail.com" class="contact-link">
+      <svg viewBox="0 0 16 16" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="14" height="10" rx="2"/><path d="M1 5.5l7 4.5 7-4.5"/></svg>
+      ayoishaq@gmail.com
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-l">built by <span>abdullah ishaq</span> · 2025</div>
+  <div class="footer-r">me, myself and i</div>
+</footer>
+
+<div class="modal-overlay" id="blogModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">
+      <svg viewBox="0 0 14 14" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l10 10M12 2L2 12"/></svg>
+    </button>
+    <p class="modal-cat" id="modal-cat"></p>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-meta" id="modal-meta"></div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 16 16" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12V4M3 8l5-5 5 5"/></svg>
+</button>
+
+<script>
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
+  setTimeout(() => { ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; }, 90);
+});
+document.addEventListener('mousedown', () => { cur.style.transform = 'translate(-50%,-50%) scale(0.6)'; });
+document.addEventListener('mouseup', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; });
+
+function toggleMobileMenu() {
+  const m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  const o = m.classList.toggle('open'); b.classList.toggle('open', o);
+  document.body.style.overflow = o ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const vid = document.getElementById('videoBg');
+if (vid) {
+  vid.addEventListener('error', () => { vid.style.display = 'none'; document.getElementById('videoFallback').style.display = 'block'; });
+  setTimeout(() => { if (vid.readyState === 0) { vid.style.display = 'none'; document.getElementById('videoFallback').style.display = 'block'; } }, 2000);
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => { if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 100); });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => { document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 500); });
+
+fetch('currently.json').then(r => r.json()).then(d => {
+  document.getElementById('cur-building').textContent = d.building || '';
+  document.getElementById('cur-reading').textContent = d.reading || '';
+  document.getElementById('cur-thinking').textContent = d.thinking || '';
+  document.getElementById('cur-listening').textContent = d.listening || '';
+}).catch(() => {
+  ['building','reading','thinking','listening'].forEach(k => {
+    const el = document.getElementById('cur-' + k);
+    if (el) el.textContent = 'edit currently.json to update this';
+  });
+});
+
+const imgs = ['ab-bookshelf.jpg','ab-ocean.jpg','ab-lamp.jpg'];
+fetch('blogs.json').then(r => r.json()).then(posts => {
+  const g = document.getElementById('writingGrid'); g.innerHTML = '';
+  posts.forEach((p, i) => {
+    const c = document.createElement('div');
+    c.className = 'post-card' + (i === 0 ? ' featured' : '');
+    c.setAttribute('role','button'); c.setAttribute('tabindex','0');
+    c.innerHTML = `<img class="post-img" src="${imgs[i % imgs.length]}" alt=""><div class="post-body"><div class="post-cat">${p.category}</div><h3 class="post-title">${p.title}</h3><p class="post-excerpt">${p.excerpt}</p><div class="post-meta">${p.readTime} · ${p.date}</div></div>`;
+    c.addEventListener('click', () => openPost(p));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter') openPost(p); });
+    g.appendChild(c);
+  });
+}).catch(() => {
+  document.getElementById('writingGrid').innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.75rem;padding:2rem;grid-column:1/-1;">add posts to blogs.json to see them here.</div>';
+});
+
+function openPost(p) {
+  document.getElementById('modal-cat').textContent = p.category;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-meta').textContent = p.readTime + ' · ' + p.date;
+  document.getElementById('modal-body').innerHTML = p.body.split('\n\n').map(t => `<p>${t}</p>`).join('');
+  document.getElementById('blogModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('blogModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('blogModal').addEventListener('click', e => { if (e.target === document.getElementById('blogModal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
